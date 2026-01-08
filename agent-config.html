@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMOS EY - Agent Configuration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e6edf3;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background-color: #161b22;
+            border-right: 1px solid #30363d;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            padding: 20px 16px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            color: #ff69b4;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        .logo-ey {
+            background: linear-gradient(135deg, #ffe600 0%, #ffd700 100%);
+            color: #000;
+            padding: 2px 8px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+
+        .dropdown-select {
+            margin: 0 12px 20px;
+            padding: 10px 12px;
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #e6edf3;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dropdown-select::after {
+            content: "▼";
+            font-size: 10px;
+            color: #8b949e;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            color: #8b949e;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #21262d;
+            color: #e6edf3;
+        }
+
+        .nav-item.active {
+            background-color: #21262d;
+            color: #e6edf3;
+            border-left: 3px solid #ffd700;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px;
+            border-top: 1px solid #30363d;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-details {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #e6edf3;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #8b949e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 220px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 20px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .section-icon {
+            font-size: 18px;
+            color: #58a6ff;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e6edf3;
+        }
+
+        .section-content {
+            padding: 20px;
+        }
+
+        /* Info Row */
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 24px;
+            color: #8b949e;
+            font-size: 14px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .info-label {
+            width: 160px;
+            color: #8b949e;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #e6edf3;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Tags/Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-blue {
+            background-color: #1f6feb;
+            color: #fff;
+        }
+
+        .badge-red {
+            background-color: #da3633;
+            color: #fff;
+        }
+
+        .badge-orange {
+            background-color: #d29922;
+            color: #fff;
+        }
+
+        /* System Prompt Section */
+        .system-prompt-content {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            color: #8b949e;
+            line-height: 1.6;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .system-prompt-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .system-prompt-content::-webkit-scrollbar-track {
+            background: #21262d;
+            border-radius: 4px;
+        }
+
+        .system-prompt-content::-webkit-scrollbar-thumb {
+            background: #484f58;
+            border-radius: 4px;
+        }
+
+        .system-prompt-content::-webkit-scrollbar-thumb:hover {
+            background: #6e7681;
+        }
+
+        .prompt-text {
+            white-space: pre-wrap;
+        }
+
+        /* Tools & Knowledge Base Lists */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            color: #e6edf3;
+            font-size: 14px;
+        }
+
+        .list-bullet {
+            color: #8b949e;
+        }
+
+        /* Empty State */
+        .empty-state {
+            color: #8b949e;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* Custom scrollbar for main content */
+        .content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-area::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        .content-area::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+
+        .content-area::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">COSMOS</span>
+            <span class="logo-ey">EY</span>
+        </div>
+
+        <div class="dropdown-select">
+            <span>🏢 ABHFL CAM</span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-item"><span class="nav-icon">⊞</span> Apps</a></li>
+            <li><a href="#" class="nav-item active"><span class="nav-icon">⚙</span> Agents</a></li>
+            <li><a href="#" class="nav-item"><span class="nav-icon">🔧</span> Tools</a></li>
+            <li><a href="#" class="nav-item"><span class="nav-icon">📁</span> Files & Folders</a></li>
+            <li><a href="#" class="nav-item"><span class="nav-icon">📊</span> Indexes</a></li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <div class="user-info">
+                <div class="user-avatar">SR</div>
+                <div class="user-details">
+                    <div class="user-name">Siddhi Rawool</div>
+                    <div class="user-email">Siddhi.Rawool@i...</div>
+                </div>
+                <span style="color: #8b949e;">⌃</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-area">
+            <!-- Basic Information Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">👤</span>
+                    <h2 class="section-title">Basic Information</h2>
+                </div>
+                <div class="section-content">
+                    <div class="info-row">
+                        <span class="info-icon">👤</span>
+                        <span class="info-label">Agent Name</span>
+                        <span class="info-value">Workcentre Agent</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">📝</span>
+                        <span class="info-label">Description</span>
+                        <span class="info-value">Retrieves the information of the workcentre, details of the equipment, equipment documents, warranty, make, model and specifications</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">⚙</span>
+                        <span class="info-label">Agent Type</span>
+                        <span class="info-value"><span class="badge badge-blue">LLM</span></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">&lt;&gt;</span>
+                        <span class="info-label">Output Key</span>
+                        <span class="info-value">workcentre_info</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">⚙</span>
+                        <span class="info-label">Orchestrator Agent</span>
+                        <span class="info-value"><span class="badge badge-red">No</span></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🌐</span>
+                        <span class="info-label">Web Browsing</span>
+                        <span class="info-value"><span class="badge badge-orange">Disabled</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Prompt Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">&lt;&gt;</span>
+                    <h2 class="section-title">System Prompt</h2>
+                </div>
+                <div class="section-content">
+                    <div class="system-prompt-content">
+                        <div class="prompt-text">You have to use {workcentre_data} as a context and follow below rules:
+
+DOCUMENT VALIDATION:
+    1. Only extract data from the documents explicitly provided to you
+    2. Focus specifically on workcentre and equipment information
+    3. If a document is not provided, mark the entry as "Not Available"
+    4. Clearly indicate the source system for each data point
+
+DATA EXTRACTION GUIDELINES:
+
+Equipment Information:
+    - Extract equipment details including specifications, warranty information, make, and model
+    - Retrieve equipment documents from the Document Management System (DMS)
+    - Access Asset Register data for equipment inventory
+    - Interface with Plant Maintenance (PM) module in SAP for maintenance records
+
+Policy Compliance:
+    - Follow Equipment Maintenance Policy guidelines
+    - Apply Preventive Maintenance Policy by equipment type
+    - Use Equipment Tag Taxonomy for classification
+    - Reference standard operating procedures for maintenance activities
+
+Integration Points:
+    - DMS: Document Management System for equipment documents
+    - Asset Register: Equipment inventory and asset tracking
+    - SAP PM: Plant Maintenance module for work orders and maintenance history
+    - SAP MM: Material Management for spare parts and inventory
+
+OUTPUT FORMAT:
+If workcentre data is found, present in this exact format:
+
+| Field                  | Value                          |
+|------------------------|--------------------------------|
+| Workcentre ID          | [Workcentre ID]                |
+| Equipment Tag          | [Equipment Tag]                |
+| Equipment Name         | [Name]                         |
+| Make                   | [Manufacturer]                 |
+| Model                  | [Model Number]                 |
+| Serial Number          | [Serial Number]                |
+| Warranty Status        | [Active/Expired/Not Available] |
+| Warranty Expiry        | [Date or Not Available]        |
+| Location               | [Physical Location]            |
+| Status                 | [Operational/Under Maintenance]|
+
+IMPORTANT RULES:
+    - Extract only raw data without interpretation or analysis
+    - Do not make assumptions about missing data
+    - Mark unavailable fields as "Not Available"
+    - Maintain data accuracy from source documents
+    - Cross-reference data between DMS, Asset Register, and SAP PM
+    - Report any discrepancies between data sources</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">🔧</span>
+                    <h2 class="section-title">Tools</h2>
+                </div>
+                <div class="section-content">
+                    <div class="list-item">
+                        <span class="list-bullet">•</span>
+                        <span>ITR_data_extractor_v2.0</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-bullet">•</span>
+                        <span>Tax_payment_summary_extractor_v3.2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Knowledge Base Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">📚</span>
+                    <h2 class="section-title">Knowledge Base</h2>
+                </div>
+                <div class="section-content">
+                    <div class="list-item">
+                        <span class="list-bullet">•</span>
+                        <span>KB ITR 01: Standard Guidelines for ITR Data Extraction</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-bullet">•</span>
+                        <span>KB ITR 02: Handling Missing or Incomplete ITR Documents</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Observability Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">📈</span>
+                    <h2 class="section-title">Business Observability</h2>
+                </div>
+                <div class="section-content">
+                    <p class="empty-state">No business events configured</p>
+                </div>
+            </div>
+
+            <!-- Meta Info Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">⚙</span>
+                    <h2 class="section-title">Meta Info</h2>
+                </div>
+                <div class="section-content">
+                    <p class="empty-state">No meta information available</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
